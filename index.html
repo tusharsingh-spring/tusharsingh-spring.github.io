@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tushar Singh, AI engineer and maker of LeadFlow</title>
+<meta name="description" content="Tushar Singh builds AI agents for businesses. LeadFlow answers your customers on WhatsApp, books them into your calendar and looks after your Google profile.">
+<link rel="canonical" href="https://tusharsingh-spring.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your shop closes. Your enquiries don't.">
+<meta property="og:description" content="LeadFlow answers, books and follows up for your business. Built by Tushar Singh, AI engineer in Pune.">
+<meta property="og:url" content="https://tusharsingh-spring.github.io/">
+<meta property="og:image" content="https://tusharsingh-spring.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12163f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Tusharkumar Singh","alternateName":"Tushar Singh","jobTitle":"AI Engineer","url":"https://tusharsingh-spring.github.io/","email":"mailto:tushar.singh.software@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"},"affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"},"sameAs":["https://github.com/tusharsingh-spring","https://www.linkedin.com/in/tushar-singh-92705b383"]}</script>
+<style>
+@font-face{font-family:Bri;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Ins;src:url(instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--night:#12163f;--indigo:#2a2466;--violet:#563b84;--gold:#f7b733;--lamp:#ffd98a;--green:#12705e;--coral:#c9574c;--day:#eef2fb;--ink:#171a35;--soft:#555b7a;--line:#cfd6ea;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 17px/1.55 Ins,system-ui,sans-serif;color:var(--ink);background:var(--night);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+h1,h2,h3{font-family:Bri,system-ui,sans-serif;font-weight:750;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.7vw,5rem)}
+h2{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.lead{font-size:clamp(1.08rem,1.5vw,1.25rem);max-width:56ch}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:14px 14px 4px 14px;background:var(--gold);color:var(--ink);font-weight:650;text-decoration:none;transition:background .15s}
+.btn:hover{background:#ffc94f}
+.txt{display:inline-flex;align-items:center;min-height:50px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* top bar */
+nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;background:rgba(18,22,63,.9)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:60px}
+nav a{text-decoration:none;font-weight:550;white-space:nowrap}
+nav a.me{font:750 1.15rem Bri;letter-spacing:-.02em;margin-right:auto}
+nav a:not(.me):hover{text-decoration:underline;text-underline-offset:6px}
+#clock{font:700 1rem Bri;font-variant-numeric:tabular-nums;color:var(--lamp);min-width:5.2em;text-align:right}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(#12163f,#2a2466 70%,#43307a);padding-top:60px;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;right:3%;top:84px;width:64px;height:64px;border-radius:50%;background:#e4e0cf;box-shadow:inset -12px -7px 0 #bfb9a5,0 0 60px rgba(228,224,207,.35)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:clamp(36px,6vh,72px) 36px}
+.hero .lead{margin:24px 0 30px;color:#dcdcf3}
+.acts{display:flex;flex-wrap:wrap;gap:12px 26px}
+.stage{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;align-items:center}
+.phone{height:470px;border-radius:40px;background:#070a1c;padding:9px;box-shadow:0 30px 70px rgba(5,7,30,.5)}
+.scr{height:100%;border-radius:32px;overflow:hidden;background:#e9efee;color:var(--ink);display:flex;flex-direction:column}
+.top{background:var(--green);color:#fff;padding:18px 16px 12px;display:flex;gap:10px;align-items:center;font-weight:650;line-height:1.2}
+.top small{display:block;font-weight:450;font-size:.8rem;opacity:.9}
+.top i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:750 1rem Bri;flex:none}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;overflow:hidden}
+.b{max-width:86%;padding:8px 12px;font-size:.92rem;line-height:1.38;border-radius:14px;background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.b.ai{background:#d3f1dc;align-self:flex-end;border-radius:14px 14px 4px 14px}
+.b.new{animation:pop .22s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.2}}
+.b.dots{color:#4d6a5b;letter-spacing:3px}
+.log h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:12px;line-height:1.25}
+.log ol{list-style:none;padding:0;display:grid;gap:11px;min-height:212px;align-content:start}
+.log li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:.98rem;line-height:1.35;color:#e8e7fa}
+.log li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--gold);-webkit-mask:radial-gradient(#000 100%,#000);clip-path:circle()}
+.log li.new{animation:pop .22s ease-out}
+.log p{font-size:.86rem;color:#c3c1e4;margin-top:14px}
+.pick{position:relative;text-align:center;font:650 1.1rem Bri;padding:0 var(--pad) 16px;color:#fff}
+
+/* the street */
+.street{position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;border-bottom:14px solid #0b0e2c;padding-inline:max(0px,calc((100vw - 1500px)/2))}
+.shop{--a:var(--green);position:relative;height:clamp(150px,17vw,206px);background:#1c2050;color:#8e90bd;transition:background .25s;display:block;width:100%}
+.shop:nth-child(2){--a:#7a5fc0;height:clamp(134px,15vw,182px)}
+.shop:nth-child(3){--a:var(--coral);height:clamp(158px,18vw,220px)}
+.shop:nth-child(4){--a:#2f77a8;height:clamp(140px,15.6vw,190px)}
+.sign{position:absolute;inset:0 0 auto;height:34%;display:grid;place-items:center;font:750 clamp(1rem,2vw,1.6rem) Bri;letter-spacing:-.02em}
+.awn{position:absolute;left:0;right:0;top:34%;height:20%;--s:calc(100%/8);background:repeating-linear-gradient(90deg,var(--a) 0 calc(var(--w)),#efe9da calc(var(--w)) calc(var(--w)*2));--w:6.25%;-webkit-mask:linear-gradient(#000 0 0) top/100% 55% no-repeat,radial-gradient(50% 100% at 50% 0,#000 97%,#0000) bottom/6.25% 46% repeat-x;mask:linear-gradient(#000 0 0) top/100% 55% no-repeat,radial-gradient(50% 100% at 50% 0,#000 97%,#0000) bottom/6.25% 46% repeat-x;opacity:.55;transition:opacity .25s}
+.win{position:absolute;bottom:0;background:#2b2f5e;transition:background .25s,box-shadow .25s}
+.win.a{left:9%;width:46%;height:32%;bottom:9%}.win.d{right:9%;width:27%;height:41%}
+.shop:hover{background:#262b66;color:#fff}
+.shop:hover .awn,.shop[aria-pressed=true] .awn{opacity:1}
+.shop[aria-pressed=true]{background:#262b66;color:var(--gold)}
+.shop[aria-pressed=true] .win,.lit .win{background:var(--lamp);box-shadow:0 0 34px rgba(255,217,138,.45)}
+.shop:focus-visible{outline-offset:-6px;z-index:2}
+
+/* film */
+.film{color:#fff;background:linear-gradient(#43307a,#563b84);padding-block:clamp(72px,10vw,128px)}
+.film .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#12163f;box-shadow:0 30px 70px rgba(10,8,40,.45)}
+.film .lead{margin:18px 0 28px;color:#e6e0f5}
+.chap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;max-width:640px}
+.chap button{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:54px;border-bottom:1px solid rgba(255,255,255,.22);font-weight:600;font-size:1.05rem}
+.chap button span{font-variant-numeric:tabular-nums;font-weight:450;color:#d9d0ee}
+.chap button:hover,.chap button.on{color:var(--gold)}
+.note{font-size:.9rem;margin-top:20px;color:#d9d0ee}
+
+.dawn{height:clamp(150px,22vw,300px);background:linear-gradient(#563b84,#8f5285 28%,#cf7f7d 52%,#f0b184 72%,#f3dcc4 88%,var(--day));position:relative;overflow:hidden}
+.dawn i{position:absolute;left:50%;bottom:16%;width:clamp(70px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#ffe3a6;box-shadow:0 0 90px 30px rgba(255,226,160,.6);transform:translate(-50%,var(--rise,60%))}
+
+/* features */
+.dayb{background:var(--day)}
+.feat{padding-block:clamp(56px,7vw,96px)}
+.feat .lead,.work .lead{color:var(--soft);margin:18px 0 44px}
+.fl{position:relative;min-height:600px}
+.fi>button{display:block;width:40%;padding:9px 0;font:650 clamp(1.2rem,1.9vw,1.55rem)/1.25 Bri;letter-spacing:-.02em;color:#7a81a3;min-height:48px}
+.fi>button:hover{color:var(--ink)}
+.fi>button[aria-expanded=true]{color:var(--ink)}
+.fi>button[aria-expanded=true]::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gold);margin-right:12px}
+.fp{position:absolute;left:44%;right:0;top:0;min-height:600px;background:#fff;border-radius:28px 28px 6px 28px;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:14px}
+.fp[hidden]{display:none}
+.fp p{max-width:52ch}
+.st{font-weight:600;font-size:.95rem;color:var(--green)}.st.b2{color:#8a5a00}
+.vis{margin-top:auto;border-radius:20px;background:#e6ebf8;padding:22px;min-height:270px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:12px 16px;font-size:.98rem}
+.row b{font-weight:650}.row span{color:var(--soft)}
+.ok{text-align:center;background:var(--green);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;font-weight:650;flex:none}
+.ok:hover{background:#0c5a4b}.ok:disabled{background:#d8ecdf;color:#0e5b4b;cursor:default}
+.wave{display:flex;align-items:center;gap:5px;height:90px;justify-content:center}
+.wave i{width:7px;border-radius:4px;background:var(--green);height:var(--h)}
+.on .wave i{animation:wv 1.1s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes wv{to{height:calc(100% - var(--h)*.8)}}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;font-size:.88rem;text-align:center}
+.cal div{background:#fff;border-radius:9px;min-height:44px;display:grid;place-items:center;padding:4px}
+.cal .h{background:none;min-height:0;font-weight:650}.cal .x{background:#cfd6ea;color:#4d5474}.cal .g{background:var(--gold);font-weight:650;line-height:1.2}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:.88rem}
+.pipe div{background:#d6def2;border-radius:12px;padding:10px 8px;min-height:200px;display:flex;flex-direction:column;gap:7px;font-weight:650}
+.pipe span{background:#fff;border-radius:8px;padding:8px;font-weight:450}
+.bar{height:12px;border-radius:6px;background:#cfd6ea;overflow:hidden;flex:1;max-width:220px}.bar i{display:block;height:100%;background:var(--green);width:var(--v)}
+.key{margin-top:26px;color:var(--soft);font-size:.95rem;max-width:74ch}
+
+.rules{background:var(--green);color:#fff;padding-block:clamp(64px,8vw,104px)}
+.rules .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,6vw,90px)}
+.rules dl{display:grid;gap:26px}
+.rules dt{font:700 1.4rem/1.2 Bri;letter-spacing:-.015em;margin-bottom:6px}
+.rules dd{margin:0;color:#dcefe8;max-width:58ch}
+
+/* me */
+.me2{padding-block:clamp(72px,9vw,120px)}
+.me2 .lead{margin-top:20px;max-width:62ch}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(28px,6vw,90px);padding-block:36px;border-top:2px solid var(--ink)}
+.job:first-of-type{margin-top:52px}
+.job h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.job p{color:var(--soft);margin-top:8px;max-width:54ch}
+.cmp{display:grid;gap:14px;align-content:center}
+.cmp div{display:grid;grid-template-columns:8.6em 1fr;align-items:center;gap:12px;font-size:.98rem}
+.cmp i{display:flex;align-items:center;height:36px;border-radius:0 10px 10px 0;background:#c2cbe4;width:var(--v);min-width:6px;position:relative;font:700 1.1rem Bri;font-style:normal}
+.cmp i b{position:absolute;left:calc(100% + 10px);white-space:nowrap}
+.cmp .n i{background:var(--gold)}
+.cmp i.in b{left:auto;right:12px}
+.nums{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;font-size:.98rem}.nums b{display:block;font:750 2.1rem/1.1 Bri;letter-spacing:-.03em}
+.wins{display:flex;flex-wrap:wrap;gap:8px}
+.wins button{min-height:46px;padding:0 18px 0 14px;border-radius:12px 12px 3px 12px;background:#dbe2f4;font-weight:600}
+.wins button:hover{background:#cbd5ee}
+.wins button[aria-pressed=true]{background:var(--gold)}
+.job #won{color:var(--ink);font:650 1.3rem/1.3 Bri;letter-spacing:-.015em;margin-top:20px;min-height:3.9em;max-width:30ch}
+
+/* projects */
+.work{padding-block:clamp(40px,5vw,64px) clamp(72px,9vw,120px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{min-height:44px;padding:0 18px;border-radius:12px 12px 3px 12px;background:#dbe2f4;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pr{border-bottom:1px solid var(--line)}
+.pr[hidden]{display:none}
+.pr summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 28px;gap:6px 28px;align-items:center;padding:18px 0;min-height:64px}
+.pr summary::-webkit-details-marker{display:none}
+.pr summary span{color:var(--soft)}
+.pr summary::after{content:"+";font:500 1.7rem/1 Bri;text-align:right}
+.pr[open] summary::after{content:"\2212"}
+.pr summary:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.pr .in{padding:0 0 26px calc(15rem + 28px);max-width:calc(15rem + 28px + 66ch);display:grid;gap:10px}
+.pr .in small{font-size:.94rem;color:var(--soft)}
+
+/* contact */
+.dusk{height:clamp(120px,16vw,220px);background:linear-gradient(var(--day),#f3cfae 22%,#d98a7d 48%,#7d4a86 76%,#2a2466)}
+.ask{color:#fff;background:linear-gradient(#2a2466,#12163f);padding-top:48px}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);padding-bottom:72px}
+.ask .lead{margin:20px 0 26px;color:#dcdcf3}
+.ask address{font-style:normal;display:grid;gap:2px}
+.ask address a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:5px;overflow-wrap:anywhere}
+form{background:#fff;color:var(--ink);border-radius:28px 28px 6px 28px;padding:clamp(22px,3vw,38px);display:grid;gap:20px;align-content:start}
+fieldset{border:0;padding:0;min-width:0}legend,label.l{font-weight:650;margin-bottom:9px;display:block;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:12px;background:#e6ebf8}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+input.t{width:100%;min-height:50px;border:1.5px solid #9aa3c4;border-radius:12px;padding:0 14px;background:#fff}
+#msg{background:#d3f1dc;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:.98rem;white-space:pre-line}
+.send{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer{background:#0b0e2c;color:#c3c1e4;font-size:.92rem}
+footer .wrap{padding-block:20px 28px}
+
+@media(max-width:1080px){.stage{grid-template-columns:1fr;justify-items:center}.log{width:100%;max-width:330px}.log ol{min-height:0}.phone{width:290px}.hero .wrap{align-items:start}}
+@media(max-width:820px){
+ nav a.x{display:none}nav .wrap{gap:18px}
+ .hero .wrap,.film .wrap,.rules .wrap,.job,.ask .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{display:flex;flex-direction:column}.hero .wrap{display:contents}.hero .wrap>*{margin-inline:var(--pad);position:relative}.hero .wrap>:first-child{padding-top:40px}.pick{margin-top:30px}.street{order:1}.stage{order:2;padding-block:36px 48px}
+ .street .shop{height:132px}.street .shop:nth-child(2){height:118px}.street .shop:nth-child(3){height:142px}.street .shop:nth-child(4){height:124px}
+ .fp h3{display:none}
+ .moon{top:78px;right:20px;width:40px;height:40px;box-shadow:inset -8px -5px 0 #bfb9a5,0 0 40px rgba(228,224,207,.35)}
+ h1{padding-right:34px}
+ .phone{width:min(100%,320px);height:440px}
+ .stage{gap:22px}.log ol{min-height:200px}.log{max-width:320px}
+ .film video{max-width:320px;margin:0 auto}
+ .film .wrap>div:last-child{order:-1;display:contents}.film .hd{order:0}.film video{order:1}.film .cw{order:2}
+ .fl{min-height:0}.fi{border-bottom:1px solid var(--line)}.fi>button{width:100%;padding:12px 0}
+ .fp{position:static;min-height:0;margin-bottom:20px;padding:20px}.vis{padding:14px;min-height:0;margin-top:6px}
+ .pr summary{grid-template-columns:minmax(0,1fr) 28px}.pr summary span{grid-column:1;grid-row:2}.pr summary::after{grid-column:2;grid-row:1}
+ .pr .in{padding-left:0}
+ .chap{gap:0 20px}.chap button{font-size:.98rem}
+ .cmp div{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:380px){.chap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="me" href="#top">Tushar Singh</a><a class="x" href="#leadflow">LeadFlow</a><a class="x" href="#tushar">About me</a><a class="x" href="#work">Projects</a><a href="#talk">Contact</a><span id="clock" aria-hidden="true">9:47 pm</span></div></nav>
+
+<main id="top">
+<section class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas><div class="moon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Your shop closes. Your enquiries don't.</h1>
+      <p class="lead">I'm Tushar Singh, an AI engineer in Pune. I built LeadFlow: it answers your customers on WhatsApp, books them into your calendar and looks after your Google profile, day and night.</p>
+      <div class="acts"><a class="btn" href="#talk">Get this for my business</a><a class="txt" href="#film">Watch the film</a></div>
+    </div>
+    <div class="stage">
+      <div class="phone"><div class="scr"><div class="top"><i id="ini">G</i><span><span id="biz">Glow Studio</span><small id="how">WhatsApp chat</small></span></div><div class="chat" id="chat" aria-live="polite"></div></div></div>
+      <div class="log"><h2>What LeadFlow is doing</h2><ol id="log"></ol><p>Example conversations with made-up businesses.</p></div>
+    </div>
+  </div>
+  <p class="pick" id="pick">It's 9:47 pm and every shop is shut. Tap one to see who answers.</p>
+  <div class="street" role="group" aria-labelledby="pick" id="street"></div>
+</section>
+
+<section class="film" id="film"><div class="wrap">
+  <video id="v" controls playsinline preload="none" poster="poster.jpg" src="leadflow-film.mp4" aria-label="LeadFlow film, 84 seconds, with voice and captions"></video>
+  <div><div class="hd"><h2>One night, with and without LeadFlow</h2><p class="lead">84 seconds, with sound. Or jump straight to the part you care about.</p></div>
+  <div class="cw"><div class="chap" id="chap"></div><p class="note">The film uses a demo business and sample numbers.</p></div></div>
+</div></section>
+<div class="dawn" aria-hidden="true"><i id="sun"></i></div>
+
+<div class="dayb">
+<section class="feat wrap" id="leadflow">
+  <h2>Everything LeadFlow does</h2>
+  <p class="lead">From the first enquiry to the five-star review. Pick a job to see how it handles it.</p>
+  <div class="fl" id="fl"></div>
+  <p class="key">"Working today" means I have run it on real accounts, including a real salon in Pune: <a href="https://seemas-blossom.pages.dev">see the website and booking form I built for it</a>. "Built" means the code is ready and starts once your ad account or approved WhatsApp messages are connected.</p>
+</section>
+</div>
+
+<section class="rules"><div class="wrap">
+  <h2>How I keep the AI from embarrassing you</h2>
+  <dl>
+    <div><dt>It answers from your facts</dt><dd>Prices come from your list and free times come from your live calendar. If a slot is taken, it says so and offers another.</dd></div>
+    <div><dt>It knows when to call you</dt><dd>Pain, complaints or anything it can't answer safely goes to a person, with the reason attached.</dd></div>
+    <div><dt>It can't publish or spend without you</dt><dd>Google posts, review replies and ad changes wait as drafts. Nothing goes live until you tap approve.</dd></div>
+  </dl>
+</div></section>
+
+<div class="dayb">
+<section class="me2 wrap" id="tushar">
+  <h2>The person you'd be working with</h2>
+  <p class="lead">I'm a third-year Computer Engineering student at VIT Pune with a CGPA above 9 and a 97 percentile in JEE. I've already done AI work for DRDO and a face recognition company. You talk to the person who writes the code.</p>
+  <div class="job"><div><h3>DRDO, AI Research Intern</h3><p>Young Scientist Laboratory for AI, August to November 2026. I turned a single video into a 3D model with true real-world size, and tested six AI models against measured ground truth to get there.</p></div>
+    <div class="cmp" role="img" aria-label="Size error fell from 34 percent to 2.3 percent"><div><span>Size error before</span><i class="in" style="--v:100%"><b>34%</b></i></div><div class="n"><span>After my work</span><i style="--v:6.8%"><b>2.3%</b></i></div></div></div>
+  <div class="job"><div><h3>Faceify Labs, AI/ML Engineer Intern</h3><p>2026. I built face recognition and tested it on more than 50,000 faces. Cleaning the training data alone cut false matches by 12%.</p></div>
+    <div class="nums"><div><b>+18%</b>accuracy</div><div><b>12%</b>fewer false matches</div><div><b>50,000+</b>faces tested</div></div></div>
+  <div class="job"><div><h3>11 hackathon wins in agentic AI</h3><p>Agentic AI means software that plans, uses tools and finishes a job, which is exactly what LeadFlow is. Tap a few of the wins.</p></div><div><div class="wins" id="wins"></div><p id="won" aria-live="polite"></p></div></div>
+  <div class="job"><div><h3>Top 50 in EY Techathon</h3><p>Out of more than 150,000 teams, in my second year, with Daksha, a multimodal system of AI agents.</p></div>
+    <div class="cmp" role="img" aria-label="50 out of 150,000 teams"><div><span>Teams entered</span><i class="in" style="--v:100%"><b>150,000+</b></i></div><div class="n"><span>We finished</span><i style="--v:.1%"><b>in the top 50</b></i></div></div></div>
+</section>
+
+<section class="work wrap" id="work">
+  <h2>What I built before LeadFlow</h2>
+  <p class="lead">The agents, camera systems and experiments that got me here. Open any of them for the details.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  <div id="prs"></div>
+  <p style="margin-top:26px"><a class="txt" href="https://github.com/tusharsingh-spring?tab=repositories">See all my code on GitHub</a></p>
+</section>
+</div>
+<div class="dusk" aria-hidden="true"></div>
+
+<section class="ask" id="talk"><div class="wrap">
+  <div><h2>Tell me where you lose customers</h2><p class="lead">Tap your answers and I get a message I can act on. I'll reply with what LeadFlow can do for you, and what it can't.</p>
+  <address><a href="mailto:tushar.singh.software@gmail.com">tushar.singh.software@gmail.com</a><a href="https://www.linkedin.com/in/tushar-singh-92705b383">LinkedIn</a><a href="https://github.com/tusharsingh-spring">GitHub</a></address></div>
+  <form id="f">
+    <fieldset><legend>My business is a</legend><div class="opts" id="o1"></div></fieldset>
+    <fieldset><legend>I lose customers because of</legend><div class="opts" id="o2"></div></fieldset>
+    <div><label class="l" for="nm">My name and city</label><input class="t" id="nm" autocomplete="name" maxlength="80" placeholder="Neha, Pune"></div>
+    <div id="msg" aria-live="polite"></div>
+    <div class="send"><button class="btn" type="submit">Open in my email</button><button class="txt" type="button" id="cp">Copy the message</button></div>
+  </form>
+</div>
+<div class="street lit" id="street2" aria-hidden="true"></div></section>
+</main>
+<footer><div class="wrap">Designed and built by Tusharkumar Singh, Pune, 2026.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* the street and its conversations */
+const SHOPS={
+ Salon:{n:"Glow Studio",h:"WhatsApp chat",t:[["c","Hi, is 6 pm free on Friday for a facial?"],["l","Read the message in 1 language of 3 it knows"],["l","Checked Friday in the live calendar"],["a","Hi! Yes, 6 pm on Friday is free. Shall I book it? What's your name?"],["c","Priya. Yes please"],["l","Booked 6 pm, no clash"],["a","Done, Priya. Facial on Friday at 6 pm. See you then!"],["l","Told the owner, and saved Priya as a customer"]]},
+ Clinic:{n:"Smile Dental",h:"WhatsApp chat",t:[["c","Kal appointment milega? Daant mein bahut dard hai"],["l","Understood the Hinglish message"],["l","Spotted pain, so it gave no medical advice"],["a","Dard ke liye main abhi clinic ko bata raha hoon. Aapka naam?"],["c","Amit"],["l","Alerted the clinic with the reason and his number"],["a","Thank you Amit. Clinic ki team aapko khud call karegi."],["l","Marked the enquiry as urgent and stepped back"]]},
+ Classes:{n:"Bright Classes",h:"WhatsApp chat",t:[["c","Fees for 11th science?"],["l","Looked up your price list"],["a","It's ₹4,500 a month for all three subjects. Want to sit in on a free demo class? Saturday 11 am is open."],["c","Ok, Rohan will come"],["l","Checked the slot and reserved it"],["a","Booked for Rohan, Saturday at 11 am. See you there!"],["l","Added the demo to Google Calendar"],["l","Told the owner a new student is coming"]]},
+ Repairs:{n:"CoolFix Repairs",h:"WhatsApp call, picked up by AI",t:[["l","Picked up the call"],["c","My AC isn't cooling. Can someone come tomorrow?"],["l","Checked tomorrow's free visits"],["a","Yes. 10 am and 4 pm are free tomorrow. Which one suits you?"],["c","4 pm"],["l","Booked the 4 pm visit during the call"],["a","Done, tomorrow at 4 pm. Please keep the unit switched off till then."],["l","Saved what was said for the owner"]]}};
+SHOPS.Salon.t[1][1]="Read it, in English, Hindi or Marathi";
+const shopHTML=n=>`<span class="sign">${n}</span><span class="awn"></span><span class="win a"></span><span class="win d"></span>`;
+$("#street").innerHTML=Object.keys(SHOPS).map(n=>`<button class="shop" data-s="${n}" aria-pressed="false">${shopHTML(n)}</button>`).join("");
+$("#street2").innerHTML=Object.keys(SHOPS).map(n=>`<div class="shop">${shopHTML(n)}</div>`).join("");
+let run=0;const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+async function play(n){const id=++run,s=SHOPS[n],chat=$("#chat"),log=$("#log");
+ $$("#street .shop").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===n));
+ $("#ini").textContent=s.n[0];$("#biz").textContent=s.n;$("#how").textContent=s.h;chat.innerHTML=log.innerHTML="";
+ for(const [k,t] of s.t){
+  if(k==="l"){await wait(650);if(id!==run)return;const li=document.createElement("li");li.className="new";li.textContent=t;log.append(li);continue}
+  const b=document.createElement("div");b.className="b new"+(k==="a"?" ai":"");
+  if(k==="a"&&!calm){b.classList.add("dots");b.textContent="•••";chat.append(b);await wait(850);if(id!==run)return;b.classList.remove("dots")}
+  else{await wait(700);if(id!==run)return;chat.append(b)}
+  b.textContent=t;
+  while(chat.scrollHeight>chat.clientHeight+2&&chat.children.length>1)chat.firstChild.remove();
+ }}
+$("#street").onclick=e=>{const b=e.target.closest(".shop");if(!b)return;play(b.dataset.s);
+ const r=$(".phone").getBoundingClientRect();if(r.top<60||r.bottom>innerHeight)$(".phone").scrollIntoView({block:"center",behavior:calm?"auto":"smooth"})};
+play("Salon");
+
+/* film chapters */
+const CH=[["Two lost customers",0],["WhatsApp replies",11.9],["WhatsApp calls",17.9],["Calendar",22.8],["Leads and follow-ups",27.8],["Google profile scan",33.9],["Reviews",41.3],["You approve",46.5],["Google and AI search",49.4],["Google and Meta ads",54.3]];
+const v=$("#v");$("#chap").innerHTML=CH.map(([n,t],i)=>`<button data-t="${t}">${n}<span>${t/60|0}:${String(Math.floor(t%60)).padStart(2,"0")}</span></button>`).join("");
+$("#chap").onclick=e=>{const b=e.target.closest("button");if(!b)return;const go=()=>{v.currentTime=+b.dataset.t};v.readyState?go():v.addEventListener("loadedmetadata",go,{once:true});v.play().catch(()=>{});if(innerWidth<821)v.scrollIntoView({block:"center"})};
+v.ontimeupdate=()=>$$("#chap button").forEach((b,i)=>b.classList.toggle("on",v.currentTime>=CH[i][1]&&v.currentTime<(CH[i+1]?.[1]??59.5)&&v.currentTime>0));
+
+/* features */
+const row=(a,b)=>`<div class="row"><b>${a}</b><span>${b}</span></div>`,W="Working today",B="Built, starts when connected";
+const FE=[
+ ["Answers WhatsApp chats",W,"Replies in seconds with your real prices and free times, in English, Hindi or Marathi. It books the slot in the same chat.",`<div class="b">Is 7 pm open today?</div><div class="b ai">7 pm is taken. 7:30 is free. Shall I book it?</div><div class="b">Yes!</div>`],
+ ["Picks up WhatsApp calls",W,"Some people would rather talk. The AI answers, speaks naturally, books the visit and writes down what was said.",`<div class="wave">${Array.from({length:22},(_,i)=>`<i style="--h:${18+((i*37)%60)}%;--d:-${(i*.13).toFixed(2)}s"></i>`).join("")}</div>${row("Call with Rahul","Booked, Sat 4 pm")}`],
+ ["Fills your calendar",W,"Bookings from chat, calls and your website land in Google Calendar. Two people can't get the same slot.",`<div class="cal"><div class="h">Fri</div><div class="h">Sat</div><div class="h">Sun</div><div class="h">Mon</div><div class="x">Busy</div><div>4 pm</div><div>4 pm</div><div class="x">Busy</div><div class="g">Priya, facial</div><div>5 pm</div><div class="x">Busy</div><div>5 pm</div><div>6 pm</div><div class="g">Rahul, haircut</div><div>6 pm</div><div>6 pm</div></div>`],
+ ["Works with your website",W,"One line of code adds a booking form and shows where visitors came from. No website? I'll build you one, like I did for the salon.",row("Google Maps","brought a booking")+row("Instagram","brought an enquiry")+row("Direct visit","brought a booking")],
+ ["Keeps every lead in one place",W,"Chats, calls, forms and ads end up on one board, so you can see who is new, who booked and who has gone quiet.",`<div class="pipe"><div>New<span>Sana</span><span>Vikram</span></div><div>Talking<span>Neha</span></div><div>Booked<span>Priya</span><span>Rahul</span></div><div>Won<span>Amit</span></div></div>`],
+ ["Replies to Google reviews",W,"It reads each new review and drafts a personal reply. You approve it, and it appears on Google. Try it:",`<div class="row"><span style="color:var(--ink)"><b>Meera</b> gave 5 stars: "Loved my haircut!"</span></div><div class="row"><span>"Thank you Meera! We're so glad you loved it. See you soon."</span></div><button class="ok" data-ok="Live on Google. That's the whole job.">Approve reply</button>`],
+ ["Gets you found online",W,"A scan checks your Google profile, your website and whether AI assistants like ChatGPT can read your business details. Then it writes the fixes.",[["Google profile","75%"],["Google search","100%"],["AI answers","88%"]].map(([a,b])=>`<div class="row"><b>${a}</b><span class="bar"><i style="--v:${b}"></i></span></div>`).join("")+`<span style="font-size:.9rem;color:var(--soft)">Example scan</span>`],
+ ["Brings people back",B,"Reminders before the visit, a follow-up when someone goes quiet, a review request after, and an invite when a regular disappears.",row("Day before","Reminder")+row("After the visit","Ask for a review")+row("No reply","Friendly follow-up")+row("Months later","Come back soon")],
+ ["Runs smarter ads",B,"For Google Ads it finds keywords, writes the ads and spots clicks that waste money. Meta Ads results sit beside it, next to what each rupee earned.",row("bridal makeup pune","Worth more budget")+row("free makeup course","Stop paying for this")+row("facial near me","Try a new headline")],
+ ["Waits for your approval",W,"You're the boss. Drafts line up, you read them, you decide. Try it:",["Reply to Ananya's review","Add 2 missing services","Post this week's offer"].map(x=>`<div class="row"><b>${x}</b><button class="ok" data-ok="Approved">Approve</button></div>`).join("")]];
+$("#fl").innerHTML=FE.map((f,i)=>`<div class="fi"><button aria-expanded="false" aria-controls="fp${i}">${f[0]}</button><div class="fp" id="fp${i}" hidden><h3>${f[0]}</h3><p>${f[2]}</p><p class="st${f[1]===B?" b2":""}">${f[1]}</p><div class="vis">${f[3]}</div></div></div>`).join("");
+function openF(i){$$(".fi").forEach((d,j)=>{const o=i===j;d.classList.toggle("on",o);d.firstChild.setAttribute("aria-expanded",o);d.lastChild.hidden=!o})}
+$("#fl").onclick=e=>{const ok=e.target.closest(".ok");if(ok){ok.textContent=ok.dataset.ok;ok.disabled=true;return}
+ const b=e.target.closest(".fi>button");if(!b)return;const i=$$(".fi>button").indexOf(b),shut=innerWidth<821&&b.getAttribute("aria-expanded")==="true";openF(shut?-1:i);
+ if(innerWidth<821&&!shut&&b.getBoundingClientRect().top<64)b.scrollIntoView({block:"start",behavior:"auto"})};
+openF(0);
+const WIN=[["IIIT Nagpur","1st overall at Ragnarok, the agentic AI hackathon with 6,000+ participants"],["IIT Bombay","Winner of the AyushTech Hackathon"],["Pune","1st overall at Hacker Occupied"],["Indore","1st in the NextGen AI track at Ikigai, on the same day as the Pune win"],["Tamil Nadu","1st at CIH 2026"],["Dehradun","Hackathon winner"],["PCCOE","Best Innovation at HackMatrix"],["Sociothon","2nd place, building for social impact"]];
+$("#wins").innerHTML=WIN.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join("");
+const won=i=>{$$("#wins button").forEach((b,j)=>b.setAttribute("aria-pressed",i==j));$("#won").textContent=WIN[i][1]+"."};
+$("#wins").onclick=e=>{const b=e.target.closest("button");b&&won(b.dataset.i)};won(0);
+
+/* projects */
+const G="https://github.com/tusharsingh-spring/",PR=[
+ ["Ragnarok","Personal AI agent that runs on your own computer","a","Won 1st overall at IIIT Nagpur. It reads mail, calendar, files and chats, then plans and does multi-step tasks. Every write action waits for a click, the same rule LeadFlow follows. In our tests it passed all 37 multi-step tasks and blocked all 74 attempts to trick it.","Python, FastAPI, SQLite, Qwen3, Ollama",1,"Ragnarok"],
+ ["Voice assistant for accessibility","Speak in Hindi or English and it acts on the phone","a","Listens live, works out what you want, remembers your preferences and answers aloud in your language. Built by Team Apex with a LangGraph workflow.","FastAPI, LangGraph, Redis, ChromaDB, Flutter",1,"Tesseract_TeamApex"],
+ ["Nexus","Turns a messy inbox into projects, documents and meetings","a","Groups emails by project, writes the requirements document and sets up calendar events, with live updates on a dashboard.","FastAPI, React, Google APIs",1,"Email-AIAgent"],
+ ["LLM Council","Several AI models debate before you get an answer","a","Each model answers alone, ranks the others without knowing who wrote what, and a chair writes the final answer. It checks documents first, then the web, to cut down made-up answers.","LangGraph, FastAPI, ChromaDB",1,"llm_council_crag"],
+ ["Drone rescue control","Sends the right drones and crews to a disaster on a 3D map of Pune","a","A simulator for floods, blocked bridges and fires. It ranks calls by severity, assigns drones and ground teams, and recovers when one fails.","Python, 3D web map",1,"drone_swarm"],
+ ["ARGUS","Ask questions about hours of CCTV footage","a v","Watches video, remembers who did what and when, and answers in plain language. It skips empty frames, so the whole system can run without a graphics card.","YOLO, Florence-2, knowledge graph, ChromaDB",0,"cognee"],
+ ["Kurukshetra","Security camera that warns phones without internet","v","Spots falls, fights, fire and smoke, asks a vision model to double-check, then sends the alert with a photo over a Bluetooth mesh. Built for the Kurukshetra Hackathon.","YOLO, Qwen2.5-VL, Android",0,"kurukshetra_hackathon"],
+ ["CLINDERMA","Skin screening report from one face photo","a v","Marks acne and pigmentation by face zone. One AI agent writes the report and a second one checks it.","MediaPipe, YOLO, FastAPI, React",0,"face_agent"],
+ ["3D from a single video","My DRDO work on real-size 3D models","v","Six models compared on measured data. Camera path error fell from 31.6 cm to 2.7 cm, with a 1.4 million point model exported.","VGGT, MoGe-2, DINOv2, FAISS",0,"drdo_3d"],
+ ["Vision model from scratch","Taught a small language model to see","s","Connects an image model to a small language model with a bridge I trained, in three versions.","PyTorch, Hugging Face, LoRA",0,"VLM_SCRATCH"],
+ ["Document search from scratch","Answers from company policies with no ready-made framework","s","My own word embeddings, my own vector store and a small fine-tuned model that runs on the device.","PyTorch, TensorFlow, NumPy, LoRA",0,"rag_from_scratch"],
+ ["Web server in Rust","Built with zero outside libraries","s","Threads, routing, caching and file serving written by hand, to understand what every website stands on.","Rust",0,"http_server_rust"]];
+$("#chips").innerHTML=[["","Everything"],["a","AI agents"],["v","Cameras and vision"],["s","Built from scratch"]].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k==="a"}">${n}</button>`).join("");
+$("#prs").innerHTML=PR.map(p=>`<details class="pr" data-k="${p[2]}"><summary><h3>${p[0]}</h3><span>${p[1]}</span></summary><div class="in"><p>${p[3]}</p><small>${p[5]?"Team project. ":""}Made with ${p[4]}.</small><a class="txt" href="${G+p[6]}">See the code for ${p[0]}</a></div></details>`).join("");
+const filt=k=>{$$("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$$(".pr").forEach(d=>d.hidden=!!k&&!d.dataset.k.split(" ").includes(k))};
+$("#chips").onclick=e=>{const b=e.target.closest("button");b&&filt(b.dataset.k)};filt("a");
+
+/* contact */
+const opt=(name,type,l)=>l.map((x,i)=>`<label><input type="${type}" name="${name}" value="${x}"${i?"":" checked"}><span>${x}</span></label>`).join("");
+$("#o1").innerHTML=opt("biz","radio",["salon","clinic","coaching class","repair service","restaurant","shop","agency","different business"]);
+$("#o2").innerHTML=opt("why","checkbox",["late replies","missed calls","no-shows","few reviews","being hard to find on Google","ads that don't pay"]);
+const f=$("#f"),list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+function msg(){const b=f.biz.value,w=$$("[name=why]:checked").map(x=>x.value),n=$("#nm").value.trim();
+ return `Hi Tushar, I run a ${b}${w.length?` and I lose customers because of ${list(w)}`:""}. Can you show me what LeadFlow would do for me?${n?`\n\n${n}`:""}`}
+const draw=()=>$("#msg").textContent=msg();f.oninput=draw;draw();
+f.onsubmit=e=>{e.preventDefault();location.href="mailto:tushar.singh.software@gmail.com?subject="+encodeURIComponent("LeadFlow for my "+f.biz.value)+"&body="+encodeURIComponent(msg())};
+$("#cp").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(msg());b.textContent="Copied. Email it to me"}catch{getSelection().selectAllChildren($("#msg"));b.textContent="Selected. Now copy it"}setTimeout(()=>b.textContent="Copy the message",3500)};
+
+/* sky: clock follows the scroll, one night and one day */
+const clock=$("#clock"),sun=$("#sun");
+function tick(){const p=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)),m=(21*60+47+Math.round(p*288)*5)%1440,h=m/60|0;
+ clock.textContent=`${h%12||12}:${String(m%60).padStart(2,"0")} ${h<12?"am":"pm"}`;
+ if(!calm){const r=sun.parentNode.getBoundingClientRect(),q=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));sun.style.setProperty("--rise",130-q*170+"%")}}
+addEventListener("scroll",()=>requestAnimationFrame(tick),{passive:true});tick();
+const cv=$("#stars");function stars(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio);cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext("2d");x.scale(d,d);let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;const T=$$(".hero h1,.hero .lead,.log,.pick").map(e=>e.getBoundingClientRect());for(let i=0;i<r.width*r.height/9000;i++){const X=R()*r.width,Y=R()*r.height*.8;if(T.some(b=>X>b.left-r.left-8&&X<b.right-r.left+8&&Y>b.top-r.top-8&&Y<b.bottom-r.top+8))continue;x.globalAlpha=.25+R()*.6;x.fillStyle="#fff";x.beginPath();x.arc(X,Y,.5+R()*.9,0,7);x.fill()}}
+document.fonts.ready.then(stars);addEventListener("resize",stars);
+</script>
+</body>
+</html>
